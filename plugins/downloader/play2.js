@@ -25,7 +25,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
       mimetype: 'audio/mpeg',
       fileName: `${data.title}.mp3`,
       contextInfo: {
-        externalAdReplyOffOffOff: {
+        externalAdReply: { // <-- DAH BETULKAN, tadi OffOffOff
           title: data.title,
           body: `${data.author} • ${data.views} views`,
           thumbnailUrl: data.thumbnail,
@@ -38,7 +38,7 @@ let handler = async (m, { conn, text, usedPrefix, command }) => {
 
   } catch (e) {
     console.error(e)
-    conn.reply(m.chat, '⚠️ Gagal mengambil audio.', m)
+    conn.reply(m.chat, '⚠️ Gagal mengambil audio. Cuba .play pulak, API faa tengah down.', m)
   }
 }
 
